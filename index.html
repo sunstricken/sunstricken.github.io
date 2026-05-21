@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="关于使用 GitHub Pages 托管静态博客、掌握网页路径概念以及探索第三方评论系统的技术博客实验报告。">
+  <title>赛博光影 | 我的 GitHub 个人博客</title>
+  <!-- Import Premium Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <!-- Dynamic Ambient Glow Backdrops -->
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+
+  <!-- Header Navigation -->
+  <header id="site-header">
+    <div class="nav-container">
+      <div class="logo" id="site-logo">
+        <span class="logo-icon">🪐</span>
+        <span>Aether.Space</span>
+      </div>
+      <nav aria-label="主导航">
+        <ul class="nav-links">
+          <li><a href="#" class="active" id="nav-home">博客首页</a></li>
+          <li><a href="https://github.com" target="_blank" rel="noopener" id="nav-github">GitHub</a></li>
+          <li><a href="#comments-anchor" id="nav-comments">读者留言</a></li>
+          <li>
+            <button class="theme-btn" id="theme-toggle" aria-label="切换配色主题" title="切换暗黑/明亮模式">
+              ☀️
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Wrapper -->
+  <main class="main-wrapper">
+    
+    <!-- Sidebar: Profile & Widgets -->
+    <aside class="sidebar" id="sidebar-section">
+      
+      <!-- Profile Card -->
+      <section class="profile-card" id="profile-card-widget">
+        <div class="avatar-container">
+          <!-- 🚀 REQUIREMENT 1: Relative Path Image (相对路径引用图片) -->
+          <img src="./assets/images/avatar.png" alt="个人头像" class="avatar-img" id="img-avatar">
+          <span style="position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; font-size: 0.65rem; padding: 0.2rem 0.6rem; border-radius: 20px; font-weight: bold; white-space: nowrap; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+            相对路径 💾
+          </span>
+        </div>
+        <h2 class="profile-name" id="user-display-name">袭日</h2>
+        <p class="profile-bio" id="user-bio">Java & Web 全栈探索者 / 设计美学爱好者</p>
+        <div class="social-links" id="social-links-container">
+          <a href="https://github.com" target="_blank" rel="noopener" class="social-icon" title="GitHub" id="social-gh">🐙</a>
+          <a href="#" class="social-icon" title="E-mail" id="social-mail">✉️</a>
+          <a href="#" class="social-icon" title="Blog RSS" id="social-rss">📶</a>
+        </div>
+      </section>
+
+      <!-- Tags Widget -->
+      <section class="widget" id="tags-widget">
+        <h3 class="widget-title" id="tags-title">🏷️ 热门标签</h3>
+        <div class="tag-cloud" id="tag-cloud-container">
+          <span class="tag">GitHub Pages</span>
+          <span class="tag">HTML5</span>
+          <span class="tag">Glassmorphism</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">相对路径</span>
+          <span class="tag">绝对路径</span>
+        </div>
+      </section>
+
+      <!-- Git Command Widget -->
+      <section class="widget" id="git-widget">
+        <h3 class="widget-title" id="git-title">💻 部署极速指令</h3>
+        <div style="font-size: 0.8rem; background: var(--bg-primary); padding: 1rem; border-radius: 12px; border: 1px solid var(--surface-border); font-family: monospace; color: var(--text-secondary); line-height: 1.5; overflow-x: auto;">
+          git init<br>
+          git add .<br>
+          git commit -m "init"<br>
+          git branch -M main<br>
+          git remote add origin https://github.com/&lt;user&gt;/&lt;user&gt;.github.io.git<br>
+          git push -u origin main
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="content-area">
+      
+      <!-- Article Card -->
+      <article class="article-card" id="blog-post-card">
+        
+        <!-- 🚀 REQUIREMENT 2: Absolute Path Image (绝对路径引用图片) -->
+        <div class="banner-container" style="position: relative;">
+          <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80" alt="博文Banner" class="banner-img" id="img-banner">
+          <span style="position: absolute; top: 15px; right: 15px; background: linear-gradient(135deg, var(--accent), var(--primary)); color: white; font-size: 0.75rem; padding: 0.4rem 0.8rem; border-radius: 20px; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+            绝对路径 🌐 (Unsplash CDN)
+          </span>
+        </div>
+
+        <header>
+          <div class="meta-info" id="post-meta">
+            <div class="meta-item" id="meta-date">📅 2026年5月21日</div>
+            <div class="meta-item" id="meta-author">👤 袭日</div>
+            <div class="meta-item" id="meta-category">🏷️ 实验二 · 博客搭建</div>
+          </div>
+          <h1 class="article-title" id="post-title">实验二：利用 GitHub Pages 发布个人博客与路径深度解析</h1>
+        </header>
+
+        <section class="article-body" id="post-body">
+          <p>
+            在本次实验中，我们主要完成了 <strong>GitHub 账号注册</strong>，配置了 <strong>GitHub Pages 托管服务</strong>，并手写了一套支持 Glassmorphism 磨砂玻璃拟态风格的个人博客。本次实验的核心目的是厘清 Web 开发中两个极其关键的概念：<strong>相对路径（Relative Path）</strong> 和 <strong>绝对路径（Absolute Path）</strong>。
+          </p>
+
+          <blockquote>
+            “路径是网络世界的指南针。没有正确的路径，再美妙的页面、图片与脚本也无法在浏览器中正确呈现。”
+          </blockquote>
+
+          <h2 style="margin: 2rem 0 1rem; color: var(--primary);">一、图片路径引用的深度对比</h2>
+          <p>
+            按照实验要求，我们在博客中完美呈现了两种不同路径方式引用的图片，具体区别如下：
+          </p>
+
+          <div class="highlight-box">
+            <div class="highlight-title">💾 1. 相对路径引用 (Relative Path)</div>
+            <p style="margin-bottom: 0.5rem; font-size: 0.95rem;">
+              <strong>引用形式：</strong> <code>src="./assets/images/avatar.png"</code> (见左侧个人头像)
+            </p>
+            <p style="font-size: 0.95rem; color: var(--text-secondary);">
+              <strong>核心原理：</strong> 它是相对于当前 <code>index.html</code> 文件所在位置进行寻址的。如果我们将整个项目文件夹移动到任意盘符或者部署到任意服务器，只要项目内部文件的相对结构保持不变，图片就能被完美加载。这种方式非常适合项目内部自带的本地资源。
+            </p>
+          </div>
+
+          <div class="highlight-box">
+            <div class="highlight-title" style="color: var(--secondary);">🌐 2. 绝对路径引用 (Absolute Path)</div>
+            <p style="margin-bottom: 0.5rem; font-size: 0.95rem;">
+              <strong>引用形式：</strong> <code>src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe..."</code> (见上方主横幅图)
+            </p>
+            <p style="font-size: 0.95rem; color: var(--text-secondary);">
+              <strong>核心原理：</strong> 它指定了资源在互联网上的绝对网络地址（包含协议头 <code>https://</code>、域名、CDN 服务器地址和具体的路径参数）。无论当前网页处于什么目录下，哪怕是在本地运行的 <code>file://</code> 协议下，都可以直接通过互联网定位并下载该图片资源。
+            </p>
+          </div>
+
+          <h2 style="margin: 2rem 0 1rem; color: var(--primary);">二、实验思考题官方解答</h2>
+
+          <h3 style="margin: 1.5rem 0 0.8rem; color: var(--text-primary);">思考题 1：在页面中是否可以引入本地绝对路径图片，如：<code>d:/images/1.png</code>？原因是什么？</h3>
+          <div style="background: var(--bg-primary); border-left: 4px solid var(--accent); padding: 1rem 1.5rem; border-radius: 0 12px 12px 0; margin-bottom: 1.5rem;">
+            <p style="font-weight: 700; margin-bottom: 0.5rem; color: var(--accent);">回答：在生产部署环境下（如 GitHub Pages 服务器）是不可以的！在本地双击打开 HTML 时或许能显示，但在 Web 浏览器中会报错。</p>
+            <p style="font-size: 0.95rem; color: var(--text-secondary);">
+              <strong>原因解析：</strong>
+              <br>
+              1. <strong>服务器访问限制：</strong> 当把博客部署到 <code>github.io</code> 后，它是运行在远程 Web 服务器上的。当网络另一端的访客访问你的博客时，其浏览器解析到 <code>d:/images/1.png</code>，会尝试寻找<strong>访客自己电脑上的 D 盘</strong>，而访客电脑里根本没有这张图。
+              <br>
+              2. <strong>浏览器安全边界限制（Same-Origin Policy）：</strong> 现代浏览器为了保护用户的本地隐私与系统安全，<strong>严禁通过 HTTP/HTTPS 协议加载本地 <code>file://</code> 协议的资源</strong>。控制台会抛出明显的跨域安全错误：<code>Not allowed to load local resource: file:///d:/images/1.png</code>。
+            </p>
+          </div>
+
+          <h3 style="margin: 1.5rem 0 0.8rem; color: var(--text-primary);">思考题 2：由于 github.io 为静态页面托管，如何为自己的博客添加评论功能？</h3>
+          <div style="background: var(--bg-primary); border-left: 4px solid var(--secondary); padding: 1rem 1.5rem; border-radius: 0 12px 12px 0; margin-bottom: 1.5rem;">
+            <p style="font-weight: 700; margin-bottom: 0.5rem; color: var(--secondary);">回答：静态页面没有后端数据库，但我们可以通过“第三方无服务器评论系统 (Serverless Comments)”来解决。</p>
+            <p style="font-size: 0.95rem; color: var(--text-secondary);">
+              最主流的静态博客评论方案有以下三类：
+              <br>
+              1. <strong>GitHub 议题驱动型（Giscus / Gitalk）：</strong> 利用 GitHub 开放的 API，将博客评论数据存储在 GitHub 仓库的 **Discussions（讨论区）** 或 **Issues（问题区）** 中。用户通过 GitHub 账号授权即可留言。<strong>这是目前最安全、最现代且最适合 GitHub Pages 的方案。</strong>
+              <br>
+              2. <strong>轻量级云服务型（Valine / Waline）：</strong> 基于 LeanCloud 或 Vercel/Supabase 等提供的一键部署后端服务，提供精美的即时留言板。
+              <br>
+              3. <strong>专业商业托管型（Disqus）：</strong> 注册第三方账号，复制一段 JavaScript 脚本插入 HTML 中，即可由第三方完全处理评论。
+            </p>
+          </div>
+
+          <div style="background: var(--surface); border: 1px solid var(--surface-border); padding: 1.2rem; border-radius: 12px; margin-top: 1.5rem;">
+            <span style="font-weight: 700; color: var(--primary);">📝 实验彩蛋：本博客已在下方集成了本地交互式留言板！</span>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.3rem;">
+              我们在下方利用纯 JavaScript + Web 动画，编写了一个本地评论留言模拟器。在提交后，会利用动感特效将留言追加在顶部，给您极致的物理交互回馈。
+            </p>
+          </div>
+
+        </section>
+
+      </article>
+
+      <!-- Comments Container -->
+      <section class="comments-section" id="comments-anchor">
+        <div class="section-title">
+          <h2 id="comments-header-title">💬 读者互动留言板</h2>
+          <span class="comment-count" id="comment-count-badge"><span id="comment-count-val">0</span> 条留言</span>
+        </div>
+
+        <!-- Comment Form -->
+        <form class="comment-form" id="blog-comment-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="comment-name">称呼 / 昵称</label>
+              <input type="text" id="comment-name" class="form-control" placeholder="请输入您的昵称..." required>
+            </div>
+            <div class="form-group">
+              <label for="comment-email">电子邮箱（不会公开）</label>
+              <input type="email" id="comment-email" class="form-control" placeholder="yourname@domain.com (可选)">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="comment-content">留言内容</label>
+            <textarea id="comment-content" class="form-control" placeholder="说点什么吧...（支持 Markdown 换行，提交后有惊喜动态反馈！）" required></textarea>
+          </div>
+          <button type="submit" class="submit-btn" id="comment-submit">
+            <span>🚀 发送留言</span>
+          </button>
+        </form>
+
+        <!-- Comment List Container -->
+        <div class="comment-list" id="blog-comment-list">
+          <!-- Comments are dynamically populated via JavaScript -->
+        </div>
+
+      </section>
+
+      <!-- Footer -->
+      <footer id="site-footer">
+        <p>© 2026 袭日 · 个人实验主页. All Rights Reserved.</p>
+        <p style="font-size: 0.75rem; margin-top: 0.5rem; color: var(--text-muted);">Built with HSL Theme system & Glassmorphism design system.</p>
+      </footer>
+
+    </div>
+
+  </main>
+
+  <!-- JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+</html>
